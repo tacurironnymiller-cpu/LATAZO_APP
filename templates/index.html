@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LATAZO | Un golpe de frescura</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="barra-superior">
+    <a class="marca" href="/">
+        🍦 LATAZO
+        <span>UN GOLPE DE FRESCURA</span>
+    </a>
+
+    <nav class="navegacion">
+        <a href="#inicio">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#premio">Fidelización</a>
+        <a href="{{ url_for('login') }}">Mi cuenta</a>
+        <a class="boton-menu" href="{{ url_for('registro') }}">
+            Registrarme
+        </a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="portada" id="inicio">
+        <div class="portada-texto">
+
+            <span class="etiqueta">
+                ✨ ¡BIENVENIDO A LATAZO!
+            </span>
+
+            <h1>
+                ¡Un golpe de frescura
+                <span>en cada bocado!</span>
+            </h1>
+
+            <p>
+                Descubre un mundo lleno de sabor.
+                Disfruta nuestros postres en lata,
+                helados, granizados y muchas sorpresas.
+            </p>
+
+            <div class="botones-portada">
+                <a class="boton boton-naranja"
+                   href="#productos">
+                    Descubrir productos →
+                </a>
+
+                <a class="boton boton-turquesa"
+                   href="{{ url_for('registro') }}">
+                    Crear mi cuenta
+                </a>
+            </div>
+
+            <div class="mensaje-portada">
+                ❤️ Hecho para disfrutar cada momento.
+            </div>
+        </div>
+
+        <div class="portada-decoracion">
+            <div class="circulo-decorativo">
+                🍨
+            </div>
+            <span class="decoracion-uno">🍦</span>
+            <span class="decoracion-dos">🥤</span>
+            <span class="decoracion-tres">⭐</span>
+        </div>
+    </section>
+
+    <section class="productos" id="productos">
+
+        <div class="titulo-seccion">
+            <span>🍦 NUESTRO MENÚ</span>
+            <h2>¡Delicias LATAZO!</h2>
+            <p>Tenemos algo delicioso esperando por ti.</p>
+        </div>
+
+        <div class="productos-tarjetas">
+
+            <article class="producto-tarjeta">
+                <div class="producto-icono">🍨</div>
+                <h3>Postres en lata</h3>
+                <p>Una explosión de sabor en cada cucharada.</p>
+            </article>
+
+            <article class="producto-tarjeta">
+                <div class="producto-icono">🍦</div>
+                <h3>Helados</h3>
+                <p>La frescura y dulzura que tanto te encanta.</p>
+            </article>
+
+            <article class="producto-tarjeta">
+                <div class="producto-icono">🥤</div>
+                <h3>Granizados</h3>
+                <p>Una experiencia refrescante para disfrutar.</p>
+            </article>
+
+        </div>
+
+        <p class="nota-productos">
+            ¡Pronto descubrirás todas nuestras delicias!
+        </p>
+
+    </section>
+
+    <section class="premio" id="premio">
+
+        <div class="premio-icono">🎁</div>
+
+        <span>PROGRAMA DE FIDELIZACIÓN</span>
+
+        <h2>¡TU CUARTO LATAZO ES GRATIS!</h2>
+
+        <p>
+            Realiza tres compras confirmadas y recibe
+            tu cuarto Latazo completamente gratis.
+        </p>
+
+        <div class="pasos-premio">
+            <div>🍦<small>Compra 1</small></div>
+            <div>🍦<small>Compra 2</small></div>
+            <div>🍦<small>Compra 3</small></div>
+            <div>🎁<small>¡Gratis!</small></div>
+        </div>
+
+        <a class="boton boton-blanco"
+           href="{{ url_for('registro') }}">
+            ¡Quiero participar! →
+        </a>
+
+    </section>
+
+    <section class="acceso-admin">
+        <p>¿Eres administrador de LATAZO?</p>
+        <a href="{{ url_for('admin_login') }}">
+            Acceder al panel administrativo →
+        </a>
+    </section>
+
+</main>
+
+<footer class="pie">
+    <h2>🍦 LATAZO</h2>
+    <p>Un golpe de frescura.</p>
+    <p>© 2026 LATAZO. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>

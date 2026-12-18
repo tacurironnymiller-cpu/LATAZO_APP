@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de LATAZO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🍦 LATAZO</h1>
+    <p>Panel de administración</p>
+</header>
+
+<main>
+
+    <section class="tarjeta">
+        <h2>¡Bienvenida, administradora!</h2>
+        <p>Desde aquí podrás administrar tu negocio.</p>
+
+        <h2>👥 Clientes registrados</h2>
+
+        <div class="estadistica">
+            {{ total_clientes }}
+        </div>
+
+        <p>Total de clientes registrados</p>
+    </section>
+
+    <section class="tarjeta">
+        <h2>Lista de clientes</h2>
+
+        {% if clientes %}
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Celular</th>
+                        <th>Compras</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for cliente in clientes %}
+                    <tr>
+                        <td>{{ cliente.id }}</td>
+                        <td>{{ cliente.nombre }}</td>
+                        <td>{{ cliente.celular }}</td>
+                        <td>{{ cliente.compras }}</td>
+                        <td>
+                            <form method="POST"
+                                  action="{{ url_for('confirmar_compra', cliente_id=cliente.id) }}">
+                                <button type="submit">
+                                    Confirmar compra
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p>Todavía no tienes clientes registrados.</p>
+        {% endif %}
+    </section>
+
+    <section class="tarjeta">
+        <h2>Próximas funciones</h2>
+        <p>🍦 Confirmar compras</p>
+        <p>🎁 Entregar cupones gratis</p>
+        <p>📢 Publicar promociones</p>
+        <p>🔔 Enviar notificaciones</p>
+    </section>
+
+    <a href="{{ url_for('admin_logout') }}">
+        <button type="button">Cerrar sesión administrativa</button>
+    </a>
+
+</main>
+
+</body>
+</html>

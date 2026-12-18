@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi cuenta - LATAZO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🍦 LATAZO</h1>
+    <p>Tu cuenta de cliente</p>
+</header>
+
+<main>
+    <section class="tarjeta">
+        <h2>¡Hola, {{ cliente.nombre }}! 👋</h2>
+        <p>Bienvenido a tu espacio LATAZO.</p>
+
+        <h3>🎁 Tu programa de fidelización</h3>
+
+        <p>Compras registradas: {{ cliente.compras }} / 3</p>
+
+        <div class="progreso">
+            <div class="progreso-barra"
+                 style="width: {{ (cliente.compras % 3) * 33.33 }}%">
+            </div>
+        </div>
+
+        <p>¡Completa 3 compras confirmadas y recibe tu cuarto Latazo gratis!</p>
+
+        <hr>
+
+        <p>📱 Tu celular: {{ cliente.celular }}</p>
+
+        <a href="{{ url_for('logout') }}">
+            <button type="button">Cerrar sesión</button>
+        </a>
+    </section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión - LATAZO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🍦 LATAZO</h1>
+    <p>¡Qué bueno tenerte de vuelta!</p>
+</header>
+
+<main>
+    <section class="tarjeta">
+        <h2>Iniciar sesión</h2>
+
+        {% with mensajes = get_flashed_messages() %}
+            {% for mensaje in mensajes %}
+                <p>{{ mensaje }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <input
+                type="tel"
+                name="celular"
+                placeholder="Número de celular"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Contraseña"
+                required
+            >
+
+            <button type="submit">Entrar a mi cuenta</button>
+        </form>
+
+        <p>¿Todavía no tienes cuenta?</p>
+        <a href="{{ url_for('registro') }}">Crear cuenta</a>
+
+        <br><br>
+        <a href="{{ url_for('inicio') }}">Volver al inicio</a>
+    </section>
+</main>
+
+</body>
+</html>

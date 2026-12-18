@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Únete a LATAZO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>🍦 LATAZO</h1>
+    <p>¡Regístrate y disfruta nuestros premios!</p>
+</header>
+
+<main>
+    <section class="tarjeta">
+        <h2>Crear mi cuenta</h2>
+
+        {% with mensajes = get_flashed_messages() %}
+            {% for mensaje in mensajes %}
+                <p>{{ mensaje }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="text" name="nombre"
+                   placeholder="Tu nombre completo" required>
+
+            <input type="tel" name="celular"
+                   placeholder="Tu número de celular" required>
+
+            <input type="password" name="password"
+                   placeholder="Crea una contraseña" required>
+
+            <button type="submit">Registrarme</button>
+        </form>
+
+        <p>¿Ya tienes cuenta?</p>
+        <a href="{{ url_for('login') }}">Iniciar sesión</a>
+    </section>
+</main>
+</body>
+</html>

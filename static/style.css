@@ -1,0 +1,495 @@
+
+:root {
+    --naranja: #FF7A1A;
+    --naranja-oscuro: #E95E00;
+    --turquesa: #08B8C2;
+    --turquesa-oscuro: #078D98;
+    --amarillo: #FFD447;
+    --blanco: #FFFFFF;
+    --texto: #30343B;
+    --fondo: #FFF9F3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+/* BARRA SUPERIOR */
+
+.barra-superior {
+    background: var(--blanco);
+    min-height: 82px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 3px 18px rgba(0,0,0,0.07);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.marca {
+    color: var(--naranja);
+    text-decoration: none;
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.marca span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--turquesa-oscuro);
+    margin-top: 5px;
+}
+
+.navegacion {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.navegacion a {
+    text-decoration: none;
+    color: var(--texto);
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.navegacion a:hover {
+    color: var(--naranja);
+}
+
+.navegacion .boton-menu {
+    background: var(--naranja);
+    color: white;
+    padding: 13px 22px;
+    border-radius: 30px;
+}
+
+.navegacion .boton-menu:hover {
+    background: var(--naranja-oscuro);
+    color: white;
+}
+
+/* PORTADA */
+
+.portada {
+    min-height: 570px;
+    padding: 85px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(120deg, #FFF0E1, #FFFFFF 65%, #E3FAF8);
+    overflow: hidden;
+}
+
+.portada-texto {
+    max-width: 610px;
+}
+
+.etiqueta {
+    display: inline-block;
+    background: var(--amarillo);
+    color: #654000;
+    padding: 11px 19px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 23px;
+}
+
+.portada h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.12;
+    font-weight: 900;
+    color: #292929;
+    margin-bottom: 22px;
+}
+
+.portada h1 span {
+    color: var(--naranja);
+}
+
+.portada-texto > p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #666;
+    max-width: 510px;
+    margin-bottom: 30px;
+}
+
+.botones-portada {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.boton {
+    display: inline-block;
+    text-decoration: none;
+    padding: 16px 25px;
+    border-radius: 35px;
+    font-size: 14px;
+    font-weight: 800;
+    transition: 0.3s;
+    border: none;
+}
+
+.boton:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 20px rgba(0,0,0,0.15);
+}
+
+.boton-naranja {
+    background: var(--naranja);
+    color: white;
+}
+
+.boton-turquesa {
+    background: var(--turquesa);
+    color: white;
+}
+
+.boton-blanco {
+    background: white;
+    color: var(--naranja-oscuro);
+}
+
+.mensaje-portada {
+    margin-top: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #777;
+}
+
+/* DECORACIÓN */
+
+.portada-decoracion {
+    width: 380px;
+    height: 380px;
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circulo-decorativo {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: var(--naranja);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 150px;
+    box-shadow: 0 20px 45px rgba(255,122,26,0.25);
+    animation: flotar 4s ease-in-out infinite;
+}
+
+.decoracion-uno,
+.decoracion-dos,
+.decoracion-tres {
+    position: absolute;
+    font-size: 55px;
+}
+
+.decoracion-uno {
+    top: 10px;
+    left: 5px;
+}
+
+.decoracion-dos {
+    right: 0;
+    bottom: 35px;
+}
+
+.decoracion-tres {
+    top: 40px;
+    right: 10px;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* PRODUCTOS */
+
+.productos {
+    padding: 85px 8%;
+    text-align: center;
+}
+
+.titulo-seccion > span {
+    color: var(--turquesa-oscuro);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.titulo-seccion h2 {
+    font-size: 38px;
+    color: var(--naranja);
+    margin: 12px 0;
+    font-weight: 900;
+}
+
+.titulo-seccion p {
+    color: #777;
+    font-size: 16px;
+}
+
+.productos-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.producto-tarjeta {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 22px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.06);
+    border-bottom: 5px solid var(--turquesa);
+    transition: 0.3s;
+}
+
+.producto-tarjeta:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.10);
+}
+
+.producto-tarjeta:nth-child(2) {
+    border-bottom-color: var(--naranja);
+}
+
+.producto-tarjeta:nth-child(3) {
+    border-bottom-color: var(--amarillo);
+}
+
+.producto-icono {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.producto-tarjeta h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.producto-tarjeta p {
+    color: #777;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.nota-productos {
+    margin-top: 30px;
+    color: var(--turquesa-oscuro);
+    font-weight: 700;
+}
+
+/* FIDELIZACIÓN */
+
+.premio {
+    margin: 30px 7% 70px;
+    padding: 65px 30px;
+    text-align: center;
+    border-radius: 30px;
+    background: linear-gradient(135deg, var(--naranja), #FF9A37);
+    color: white;
+    box-shadow: 0 15px 35px rgba(255,122,26,0.20);
+}
+
+.premio-icono {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.premio > span {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--amarillo);
+}
+
+.premio h2 {
+    font-size: clamp(25px, 4vw, 38px);
+    margin: 18px 0;
+    font-weight: 900;
+}
+
+.premio > p {
+    max-width: 580px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.pasos-premio {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 35px 0;
+    flex-wrap: wrap;
+}
+
+.pasos-premio div {
+    width: 100px;
+    height: 100px;
+    border-radius: 20px;
+    background: white;
+    color: var(--naranja);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.pasos-premio div:last-child {
+    background: var(--amarillo);
+    color: #714500;
+}
+
+.pasos-premio small {
+    font-size: 11px;
+    color: #555;
+    font-weight: 800;
+}
+
+/* ADMINISTRADOR */
+
+.acceso-admin {
+    text-align: center;
+    padding: 30px 20px 60px;
+}
+
+.acceso-admin p {
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.acceso-admin a {
+    display: inline-block;
+    color: var(--turquesa-oscuro);
+    font-weight: 800;
+    text-decoration: none;
+    border-bottom: 2px solid var(--turquesa);
+    padding-bottom: 5px;
+}
+
+.acceso-admin a:hover {
+    color: var(--naranja);
+    border-color: var(--naranja);
+}
+
+/* PIE DE PÁGINA */
+
+.pie {
+    background: #252D32;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.pie h2 {
+    color: var(--naranja);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.pie p {
+    color: #D7E2E4;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 850px) {
+    .barra-superior {
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .navegacion {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .portada {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 7%;
+    }
+
+    .portada-texto > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .botones-portada {
+        justify-content: center;
+    }
+
+    .portada-decoracion {
+        width: 280px;
+        height: 280px;
+    }
+
+    .circulo-decorativo {
+        width: 220px;
+        height: 220px;
+        font-size: 110px;
+    }
+
+    .productos-tarjetas {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .navegacion {
+        gap: 12px;
+    }
+
+    .navegacion a {
+        font-size: 12px;
+    }
+
+    .portada h1 {
+        font-size: 37px;
+    }
+
+    .titulo-seccion h2 {
+        font-size: 30px;
+    }
+
+    .premio {
+        margin-left: 4%;
+        margin-right: 4%;
+        padding: 45px 15px;
+    }
+}
